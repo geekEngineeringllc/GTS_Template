@@ -1,0 +1,33 @@
+{
+  "name": "shop-template",
+  "version": "1.0.0",
+  "description": "Multi-tenant shop commerce platform template - Geek Tech Solutions",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "server"
+  ],
+  "scripts": {
+    "postinstall": "cd server && npm install && cd ../apps/client && npm install",
+    "server:dev": "cd server && npm run dev",
+    "server:migrate": "cd server && npm run migrate",
+    "server:seed": "cd server && npm run seed",
+    "server:test": "cd server && npm test",
+    "client:start": "cd apps/client && npm start",
+    "client:web": "cd apps/client && npm run web",
+    "client:android": "cd apps/client && npm run android",
+    "client:ios": "cd apps/client && npm run ios",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "setup": "npm run docker:up && timeout 10 && npm run server:migrate && npm run server:seed"
+  },
+  "keywords": [
+    "multi-tenant",
+    "ecommerce",
+    "react-native",
+    "nodejs",
+    "mysql"
+  ],
+  "author": "Geek Tech Solutions",
+  "license": "MIT"
+}
